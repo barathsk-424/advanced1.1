@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdfe9">
 <title>Made just for you</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Caveat:wght@500;700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -133,6 +134,37 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #panel{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#2b071680}
 #panel form{background:#fffffff2;border-radius:26px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass:not(.rosy),.pill,.card{background:#fffafcdd}}
+/* ===== phones: notches, browser bars, small and sideways screens ===== */
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.scene{padding:calc(24px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+#gear,#music{top:calc(10px + env(safe-area-inset-top))}
+#gear{right:calc(10px + env(safe-area-inset-right))}#music{left:calc(10px + env(safe-area-inset-left))}
+#pullTxt,#n0{margin-bottom:env(safe-area-inset-bottom)}
+#panel form{max-height:90dvh}
+@media (max-width:600px){
+  .small{font-size:15px}
+  .glass{padding:30px 22px;width:100%;max-width:420px}
+  #heart{width:min(40vw,24vh)}
+  #bowWrap{left:7%;bottom:17%;scale:1.15;transform-origin:0 100%}
+  #s1 svg{width:100%!important}
+  #s2{padding-bottom:calc(176px + env(safe-area-inset-bottom))}
+  #tree{width:100%;height:min(460px,56vh)}
+  .card{left:16px;right:16px;bottom:calc(28px + env(safe-area-inset-bottom));max-width:none;min-height:126px}
+  .card b{font-size:clamp(23px,7vw,28px);line-height:1.2}
+  #gift{width:min(50vw,200px)}
+  #forYou{font-size:clamp(32px,10vw,42px)!important;line-height:1.25}
+  #giftLink{padding:14px 16px;font-size:clamp(13px,4.2vw,17px);white-space:nowrap}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .glass{padding:14px 30px;width:auto}
+  #heart{width:90px}
+  #s1 svg{width:min(52vw,90vh)!important}
+  #s2{padding:16px 24px 16px 46vw}
+  #tree{width:100%;height:80vh}
+  .card{left:calc(24px + env(safe-area-inset-left));right:auto;bottom:calc(50% - 63px);max-width:44vw}
+  #gift{width:min(150px,36vh)}
+  #forYou{margin-top:0!important}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}#sky{display:none}}
 </style>
 </head>
@@ -185,7 +217,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   </div>
 </section>
 
-<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id="song" src="song.mp3" loop preload="metadata"></audio>
 <button id="music" aria-label="Play music" aria-pressed="false">♪</button>
 <button id="gear" aria-label="Personalise">✎</button>
 <div id="panel"><form id="pf">
