@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"surprise","runtimeExecutable":"npx","runtimeArgs":["-y","http-server","surprise","-p","8123","-c-1"],"port":8123}]}
+{"version":"0.0.1","configurations":[{"name":"surprise","runtimeExecutable":"npx","runtimeArgs":["-y","http-server","surprise","-p","8123","-c-1"],"port":8123},{"name":"site","runtimeExecutable":"npx","runtimeArgs":["-y","http-server",".","-p","8124","-c-1"],"port":8124}]}
